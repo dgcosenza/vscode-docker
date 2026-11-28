@@ -36,7 +36,7 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 
 ## Overview
 
-`dgcosenza/vscode` is a drop-in, zero-fixable-CVE replacement for `codercom/code-server`. It verifies official `coder/code-server` release tarballs by exact SHA-256 digest, remediates vulnerable bundled JavaScript dependencies (`katex`, `undici`), removes legacy Go 1.20 `fixuid`, runs strictly as non-root `coder` (`UID/GID 1000:1000`) under `tini` PID 1 with telemetry and upstream update pings disabled, supports Docker secret files (`PASSWORD_FILE` / `/run/secrets/vscode_password`), and probes `/healthz` (`"status":"alive"`).
+`dgcosenza/vscode` is a drop-in, zero-fixable-CVE replacement for `codercom/code-server`. It verifies official `coder/code-server` release tarballs by exact SHA-256 digest, replaces the bundled Node.js runtime with the latest patched Node 24 LTS binary (matching ABI), remediates vulnerable bundled JavaScript dependencies (`katex`, `undici`, `zod`), removes legacy Go 1.20 `fixuid`, runs strictly as non-root `coder` (`UID/GID 1000:1000`) under `tini` PID 1 with telemetry and upstream update pings disabled, supports Docker secret files (`PASSWORD_FILE` / `/run/secrets/vscode_password`), and probes `/healthz` (`lastHeartbeat` JSON).
 
 ## Current Versions
 
@@ -106,11 +106,11 @@ See [`docker-compose.example.yml`](https://github.com/dgcosenza/vscode-docker/bl
 ## Healthcheck
 
 ```dockerfile
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
   CMD ["/usr/local/bin/vscode-healthcheck"]
 ```
 
-Probes `http://127.0.0.1:${PORT}/healthz` and verifies `"status":"alive"`. Tested on `amd64` and `arm64`; do not disable in Compose.
+Probes `http://127.0.0.1:${PORT}/healthz` and verifies HTTP `200` with code-server's JSON heartbeat payload (`"lastHeartbeat"`). Tested on `amd64` and `arm64`; do not disable in Compose.
 
 ## Upgrade / Migration from `codercom/code-server`
 

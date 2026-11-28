@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG NODE_BASE=node:26.13.1-trixie-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
+ARG NODE_BASE=node:24-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
 ARG DEBIAN_BASE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 ARG CODE_SERVER_VERSION=4.146.0
 ARG CODE_SERVER_SHA256_AMD64=cf7e82ca5fe1df664d43a43d900c3c9710f8f3403a5e8d0e18f6a12d10d7401b
@@ -31,8 +31,10 @@ RUN apt-get update \
     && mkdir -p /opt/code-server /tmp/patch-deps \
     && tar -xzf "${TARBALL}" --strip-components=1 -C /opt/code-server \
     && rm -f "${TARBALL}" \
-    && npm --prefix /tmp/patch-deps install --omit=dev --no-audit --no-fund "katex@^0.18.2" "undici@^7.30.1" \
-    && for pkg in katex undici; do \
+    && cp -f /usr/local/bin/node /opt/code-server/lib/node \
+    && chmod 0755 /opt/code-server/lib/node \
+    && npm --prefix /tmp/patch-deps install --omit=dev --no-audit --no-fund "katex@^0.18.2" "undici@^7.30.1" "zod@^4.6.7" \
+    && for pkg in katex undici zod; do \
          find /opt/code-server -type d -path "*/node_modules/${pkg}" -exec sh -c 'rm -rf "$1" && cp -a "$2" "$1"' _ {} "/tmp/patch-deps/node_modules/${pkg}" \; ; \
        done \
     && rm -rf /tmp/patch-deps /root/.npm
@@ -66,6 +68,7 @@ RUN apt-get update \
         curl \
         git \
         less \
+        libatomic1 \
         locales \
         nano \
         openssh-client \
@@ -101,7 +104,7 @@ EXPOSE 8080/tcp
 
 USER 1000:1000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
     CMD ["/usr/local/bin/vscode-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/vscode-entrypoint"]

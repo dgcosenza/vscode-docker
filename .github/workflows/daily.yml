@@ -139,12 +139,8 @@ jobs:
             rm -f /tmp/cs-arm64.tar.gz
           fi
 
-          NODE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/node/tags/26-trixie-slim" 2>/dev/null | jq -r '.digest // empty' || true)"
-          NODE_BASE="node:26-trixie-slim"
-          if [ -z "$NODE_DIGEST" ]; then
-            NODE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/node/tags/24-trixie-slim" | jq -r '.digest // empty')"
-            NODE_BASE="node:24-trixie-slim"
-          fi
+          NODE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/node/tags/24-trixie-slim" | jq -r '.digest // empty')"
+          NODE_BASE="node:24-trixie-slim"
           [ -n "$NODE_DIGEST" ] && NODE_BASE="${NODE_BASE}@${NODE_DIGEST}"
 
           BASE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" | jq -r '.digest // empty')"

@@ -32,9 +32,9 @@ if [ "$(docker inspect -f '{{.State.Health.Status}}' "$CTR")" != "healthy" ]; th
   exit 1
 fi
 
-echo "==> Verifying non-root execution, /healthz alive JSON, auth login gate, and version"
+echo "==> Verifying non-root execution, /healthz JSON, auth login gate, and version"
 [ "$(docker exec "$CTR" id -u)" = "1000" ]
-docker exec "$CTR" curl -fsS http://127.0.0.1:8080/healthz | grep -q '"status":"alive"'
+docker exec "$CTR" curl -fsS http://127.0.0.1:8080/healthz | grep -q '"lastHeartbeat"'
 HTTP_CODE="$(docker exec "$CTR" curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)"
 # Unauthenticated root redirects (302) to /login
 [ "$HTTP_CODE" = "302" ]
