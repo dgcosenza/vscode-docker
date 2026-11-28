@@ -17,10 +17,15 @@ services:
     secrets:
       - vscode_password
     volumes:
-      - ./config:/home/coder/.config
-      - ./data:/home/coder/.local/share/code-server
-      - ./project:/home/coder/project
+      - vscode_config:/home/coder/.config
+      - vscode_data:/home/coder/.local/share/code-server
+      - vscode_project:/home/coder/project
 
 secrets:
   vscode_password:
     file: ./secrets/vscode_password.txt
+
+volumes:
+  vscode_config:
+  vscode_data:
+  vscode_project:
