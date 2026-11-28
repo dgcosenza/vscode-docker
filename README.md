@@ -36,7 +36,7 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 
 ## Overview
 
-`dgcosenza/vscode` is a drop-in, zero-fixable-CVE replacement for `codercom/code-server`. It verifies official `coder/code-server` release tarballs by exact SHA-256 digest, remediates vulnerable bundled JavaScript dependencies (`katex`, `undici`), removes legacy Go 1.20 `fixuid`, runs strictly as non-root `coder` (`UID/GID 1000:1000`) under `tini` PID 1 with telemetry and upstream update pings disabled, supports Docker secret files (`PASSWORD_FILE` / `/run/secrets/vscode_password`), and probes `/healthz` (`lastHeartbeat` JSON).
+`dgcosenza/vscode` is a drop-in, zero-fixable-CVE replacement for `codercom/code-server`. It verifies official `coder/code-server` release tarballs by exact SHA-256 digest, replaces the bundled Node.js runtime with the latest patched Node 24 LTS binary (matching ABI), remediates vulnerable bundled JavaScript dependencies (`katex`, `undici`, `zod`), removes legacy Go 1.20 `fixuid`, runs strictly as non-root `coder` (`UID/GID 1000:1000`) under `tini` PID 1 with telemetry and upstream update pings disabled, supports Docker secret files (`PASSWORD_FILE` / `/run/secrets/vscode_password`), and probes `/healthz` (`lastHeartbeat` JSON).
 
 ## Current Versions
 
