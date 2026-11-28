@@ -6,7 +6,12 @@ EXTRA_DIRS=()
 if [ -w /home/coder/.config ] && [ -w /home/coder/.local/share/code-server ]; then
   mkdir -p /home/coder/.config/code-server /home/coder/.local/share/code-server
 else
-  echo "WARN: /home/coder/.config or /home/coder/.local/share/code-server is not writable by uid $(id -u):$(id -g) (host bind-mount likely owned by root; run 'chown -R 1000:1000 ./config ./data ./project' on host). Falling back to /tmp/code-server." >&2
+  if awk '$2 == "/home/coder/.config" || $2 == "/home/coder/.local/share/code-server" {f=1} END {exit !f}' /proc/mounts 2>/dev/null && [ "${ALLOW_EPHEMERAL_FALLBACK:-false}" != "true" ]; then
+    echo "ERROR: Mounted code-server volume is not writable by UID $(id -u):GID $(id -g)." >&2
+    echo "Fix: run 'chown -R $(id -u):$(id -g) <host_dir>' or use Docker named volumes (or set ALLOW_EPHEMERAL_FALLBACK=true)." >&2
+    exit 1
+  fi
+  echo "WARN: /home/coder/.config or /home/coder/.local/share/code-server is not writable by uid $(id -u):$(id -g); using ephemeral /tmp/code-server." >&2
   mkdir -p /tmp/code-server/config /tmp/code-server/data
   EXTRA_DIRS+=(--config /tmp/code-server/config/config.yaml --user-data-dir /tmp/code-server/data)
 fi
