@@ -73,6 +73,9 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 
 ## Quick Start
 
+> **Volume ownership note:** `docker-compose.example.yml` defaults to a named Docker volume so non-root runtime permissions (`1000:1000`) are initialized automatically; if switching to a host bind mount, pre-create the directory owned by `1000:1000` (`mkdir -p ./data && chown 1000:1000 ./data`) before `docker compose up -d`.
+
+
 ```bash
 mkdir -p ./config ./data ./project ./secrets && chown 1000:1000 ./config ./data ./project
 openssl rand -base64 24 > ./secrets/vscode_password.txt

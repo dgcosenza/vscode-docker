@@ -1,7 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p /home/coder/.config/code-server /home/coder/.local/share/code-server /home/coder/project
+WORKSPACE_DIR="/home/coder/project"
+EXTRA_DIRS=()
+if [ -w /home/coder/.config ] && [ -w /home/coder/.local/share/code-server ]; then
+  mkdir -p /home/coder/.config/code-server /home/coder/.local/share/code-server
+else
+  echo "WARN: /home/coder/.config or /home/coder/.local/share/code-server is not writable by uid $(id -u):$(id -g) (host bind-mount likely owned by root; run 'chown -R 1000:1000 ./config ./data ./project' on host). Falling back to /tmp/code-server." >&2
+  mkdir -p /tmp/code-server/config /tmp/code-server/data
+  EXTRA_DIRS+=(--config /tmp/code-server/config/config.yaml --user-data-dir /tmp/code-server/data)
+fi
+if [ -w "${WORKSPACE_DIR}" ]; then
+  mkdir -p "${WORKSPACE_DIR}"
+else
+  WORKSPACE_DIR="/tmp/code-server/project"
+  mkdir -p "${WORKSPACE_DIR}"
+fi
 
 # Support Docker secret files for PASSWORD
 if [ -n "${PASSWORD_FILE:-}" ] && [ -r "${PASSWORD_FILE}" ]; then
@@ -20,6 +34,7 @@ ARGS=(
   --auth "${AUTH}"
   --disable-telemetry
   --disable-update-check
+  "${EXTRA_DIRS[@]}"
 )
 
 if [ -n "${PROXY_DOMAIN:-}" ]; then
@@ -29,5 +44,5 @@ fi
 if [ "$#" -gt 0 ]; then
   exec /usr/local/bin/code-server "${ARGS[@]}" "$@"
 else
-  exec /usr/local/bin/code-server "${ARGS[@]}" /home/coder/project
+  exec /usr/local/bin/code-server "${ARGS[@]}" "${WORKSPACE_DIR}"
 fi
