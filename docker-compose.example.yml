@@ -1,0 +1,26 @@
+services:
+  vscode:
+    image: dgcosenza/vscode:latest
+    container_name: vscode
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      TZ: "Etc/UTC"
+      PORT: "8080"
+      AUTH: "password"
+      PASSWORD_FILE: "/run/secrets/vscode_password"
+    secrets:
+      - vscode_password
+    volumes:
+      - ./config:/home/coder/.config
+      - ./data:/home/coder/.local/share/code-server
+      - ./project:/home/coder/project
+
+secrets:
+  vscode_password:
+    file: ./secrets/vscode_password.txt
