@@ -101,7 +101,7 @@ EXPOSE 8080/tcp
 
 USER 1000:1000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
     CMD ["/usr/local/bin/vscode-healthcheck"]
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/vscode-entrypoint"]
