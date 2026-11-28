@@ -49,8 +49,8 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 350.4 MB, arm64: 979.5 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/vscode@sha256:d16c1406afc0e8c7a58e0d5f3d70c6f7e043ccfb3844804f36a01c035ab4c99f` |
-| GHCR mirror | `ghcr.io/dgcosenza/vscode@sha256:d16c1406afc0e8c7a58e0d5f3d70c6f7e043ccfb3844804f36a01c035ab4c99f` |
+| Published multi-arch digest | `dgcosenza/vscode@sha256:e7da200e7c4c035e3299ff9f7e7cb2dbd1cee623cc018e2849d7e81324d6d868` |
+| GHCR mirror | `ghcr.io/dgcosenza/vscode@sha256:e7da200e7c4c035e3299ff9f7e7cb2dbd1cee623cc018e2849d7e81324d6d868` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (28 upstream-unfixed) |
 <!-- versions:end -->
