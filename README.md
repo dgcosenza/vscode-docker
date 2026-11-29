@@ -48,9 +48,9 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 350.4 MB, arm64: 979.5 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/vscode@sha256:e7da200e7c4c035e3299ff9f7e7cb2dbd1cee623cc018e2849d7e81324d6d868` |
-| GHCR mirror | `ghcr.io/dgcosenza/vscode@sha256:e7da200e7c4c035e3299ff9f7e7cb2dbd1cee623cc018e2849d7e81324d6d868` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/vscode@sha256:31f5674c4d643d1a1947060a3c08b3c61ddaed3c364a578b1b031a46504a03a4` |
+| GHCR mirror | `ghcr.io/dgcosenza/vscode@sha256:31f5674c4d643d1a1947060a3c08b3c61ddaed3c364a578b1b031a46504a03a4` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (28 upstream-unfixed) |
 <!-- versions:end -->
