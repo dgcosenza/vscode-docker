@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/vscode-docker?logo=github)](https://github.com/dgcosenza/vscode-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/vscode?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/vscode)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/vscode/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/vscode)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/vscode-docker/pkgs/container/vscode)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/vscode-docker/pkgs/container/vscode)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/vscode-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-MIT-green?logo=opensourceinitiative&logoColor=white)](https://github.com/coder/code-server/blob/main/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/vscode-docker?logo=github)](https://github.com/dgcosenza/vscode-docker/issues)
@@ -33,6 +33,7 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 
 - **Docker Hub:** [`dgcosenza/vscode`](https://hub.docker.com/r/dgcosenza/vscode)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/vscode`](https://github.com/dgcosenza/vscode-docker/pkgs/container/vscode) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/vscode`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/vscode-docker`](https://github.com/dgcosenza/vscode-docker)
 
 ## Overview
@@ -51,6 +52,7 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 | Last verified build (UTC) | `2026-11-29` |
 | Published multi-arch digest | `dgcosenza/vscode@sha256:31f5674c4d643d1a1947060a3c08b3c61ddaed3c364a578b1b031a46504a03a4` |
 | GHCR mirror | `ghcr.io/dgcosenza/vscode@sha256:31f5674c4d643d1a1947060a3c08b3c61ddaed3c364a578b1b031a46504a03a4` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/vscode@sha256:31f5674c4d643d1a1947060a3c08b3c61ddaed3c364a578b1b031a46504a03a4` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (28 upstream-unfixed) |
 <!-- versions:end -->
