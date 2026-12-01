@@ -33,7 +33,7 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 
 - **Docker Hub:** [`dgcosenza/vscode`](https://hub.docker.com/r/dgcosenza/vscode)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/vscode`](https://github.com/dgcosenza/vscode-docker/pkgs/container/vscode) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/vscode`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/vscode`](https://gitlab.com/dgcosenza/containers/container_registry/13089877) (identical signed digest)
 - **Source Repository:** [`dgcosenza/vscode-docker`](https://github.com/dgcosenza/vscode-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/vscode`), **GHCR** (`ghcr.io/dgcosenza/vscode`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/vscode`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -135,6 +137,8 @@ cosign verify \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/vscode:latest
 
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/vscode:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/vscode:latest)
+
 gh attestation verify oci://ghcr.io/dgcosenza/vscode:latest --owner dgcosenza
 ```
 
@@ -154,7 +158,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/vscode:local .
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/vscode-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:51 UTC** with `--no-cache`: resolves latest `coder/code-server` release + per-arch SHA-256 checksums and `debian:13.8-slim` digest; patches bundled npm dependencies; runs live `/healthz` + auth smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional secondary OCI mirrors); syncs docs & Hub overview; and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/vscode-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:51 UTC** with `--no-cache`: resolves latest `coder/code-server` release + per-arch SHA-256 checksums and `debian:13.8-slim` digest; patches bundled npm dependencies; runs live `/healthz` + auth smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry; syncs docs & Hub overview; and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
