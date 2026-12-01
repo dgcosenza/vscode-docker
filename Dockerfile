@@ -33,8 +33,8 @@ RUN apt-get update \
     && rm -f "${TARBALL}" \
     && cp -f /usr/local/bin/node /opt/code-server/lib/node \
     && chmod 0755 /opt/code-server/lib/node \
-    && npm --prefix /tmp/patch-deps install --omit=dev --no-audit --no-fund "katex@^0.18.2" "undici@^7.30.1" "zod@^4.6.7" \
-    && for pkg in katex undici zod; do \
+    && npm --prefix /tmp/patch-deps install --omit=dev --no-audit --no-fund "cross-spawn@^7.1.0" "katex@^0.18.2" "undici@^7.30.1" "zod@^4.6.7" \
+    && for pkg in cross-spawn katex undici zod; do \
          find /opt/code-server -type d -path "*/node_modules/${pkg}" -exec sh -c 'rm -rf "$1" && cp -a "$2" "$1"' _ {} "/tmp/patch-deps/node_modules/${pkg}" \; ; \
        done \
     && rm -rf /tmp/patch-deps /root/.npm
