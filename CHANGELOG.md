@@ -5,6 +5,17 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [4.146.0] — 2026-12-05
+
+### Automated Daily Build
+- Verified components: code-server `4.146.0`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- CVEs resolved since previous scan: `CVE-2026-107494`, `CVE-2026-124709`.
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/vscode@sha256:24b1b0f33ed0969ea9ec30b6c2715c8dfa54ce357758470be9ebacf7de010372` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [4.146.0] — 2026-12-04
 
 ### Automated Daily Build
