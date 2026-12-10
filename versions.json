@@ -3,30 +3,30 @@
   "upstream_name": "coder/code-server",
   "upstream_license": "MIT",
   "packaging_license": "MIT",
-  "upstream_version": "4.149.1",
+  "upstream_version": "4.150.0",
   "upstream_commit": "",
-  "changelog_version": "4.149.1",
+  "changelog_version": "4.150.0",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
-    "amd64": "358.8",
-    "arm64": "995.5"
+    "amd64": "315.0",
+    "arm64": "893.6"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "code-server": "4.149.1",
+    "code-server": "4.150.0",
     "Base OS": "Debian 13.8 (trixie-slim)"
   },
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-09",
-  "built_at_utc": "2026-12-09T19:28:42Z",
-  "image_digest": "dgcosenza/vscode@sha256:78ca1c7289159dbc115f658143e094e38273676fff203d42a26e4c952b46675c",
-  "ghcr_digest": "ghcr.io/dgcosenza/vscode@sha256:78ca1c7289159dbc115f658143e094e38273676fff203d42a26e4c952b46675c",
+  "build_date": "2026-12-10",
+  "built_at_utc": "2026-12-10T21:24:53Z",
+  "image_digest": "dgcosenza/vscode@sha256:31b6493a4cacc7f8e3380e617ceb06a95dc7d27b99b65e9dc7e25f523c9ba068",
+  "ghcr_digest": "ghcr.io/dgcosenza/vscode@sha256:31b6493a4cacc7f8e3380e617ceb06a95dc7d27b99b65e9dc7e25f523c9ba068",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
