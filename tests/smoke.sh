@@ -34,12 +34,12 @@ fi
 
 echo "==> Verifying non-root execution, /healthz JSON, auth login gate, and version"
 [ "$(docker exec "$CTR" id -u)" = "1000" ]
-docker exec "$CTR" curl -fsS http://127.0.0.1:8080/healthz | grep -q '"lastHeartbeat"'
+docker exec "$CTR" curl -fsS http://127.0.0.1:8080/healthz | grep '"lastHeartbeat"' >/dev/null
 HTTP_CODE="$(docker exec "$CTR" curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/)"
 # Unauthenticated root redirects (302) to /login
 [ "$HTTP_CODE" = "302" ]
 docker exec "$CTR" code-server --version
-if docker logs "$CTR" 2>&1 | grep -q "smoke-test-password-123"; then
+if docker logs "$CTR" 2>&1 | grep "smoke-test-password-123" >/dev/null; then
   echo "ERROR: password leaked in container logs!" >&2
   exit 1
 fi
