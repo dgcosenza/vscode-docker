@@ -49,10 +49,10 @@ A hardened, rootless multi-arch **Visual Studio Code in the browser** image powe
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 315.0 MB, arm64: 893.6 MB` |
-| Last verified build (UTC) | `2026-12-13` |
-| Published multi-arch digest | `dgcosenza/vscode@sha256:9fa188b9ef3fac74318f6e1c04692798fa4f0860fa6e5cb384915880284d63cf` |
-| GHCR mirror | `ghcr.io/dgcosenza/vscode@sha256:9fa188b9ef3fac74318f6e1c04692798fa4f0860fa6e5cb384915880284d63cf` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/vscode@sha256:9fa188b9ef3fac74318f6e1c04692798fa4f0860fa6e5cb384915880284d63cf` |
+| Last verified build (UTC) | `2026-12-14` |
+| Published multi-arch digest | `dgcosenza/vscode@sha256:b79965dbb79cf3c16912b39e89d2be6991ea38faaf3bce6fc77165540d830f9a` |
+| GHCR mirror | `ghcr.io/dgcosenza/vscode@sha256:b79965dbb79cf3c16912b39e89d2be6991ea38faaf3bce6fc77165540d830f9a` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/vscode@sha256:b79965dbb79cf3c16912b39e89d2be6991ea38faaf3bce6fc77165540d830f9a` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (27 upstream-unfixed) |
 <!-- versions:end -->
