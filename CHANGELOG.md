@@ -11,9 +11,8 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 - Verified components: code-server `4.151.0`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
 - Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
-- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (32 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/vscode@sha256:7f95c4623b3e9dc7daeb292cda47a93f2e02426628b4210f67a03d8ac759a6e1` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (34 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/vscode@sha256:9deaac03a6abb98263e3ec4e27f56130cffd9e2401ca1fe9d244c6d2a83ee350` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [4.151.0] — 2026-12-21
