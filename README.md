@@ -1,4 +1,4 @@
-# VS Code Server (`code-server`) — Hardened Debian 13 (trixie-slim) Browser IDE
+# VS Code Server (`code-server`) - Hardened Debian 13 (trixie-slim) Browser IDE
 
 [![Daily CI](https://github.com/dgcosenza/vscode-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/vscode-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/vscode-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/vscode-docker/actions/workflows/scorecard.yml)
@@ -31,7 +31,9 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
-A hardened, rootless multi-arch **Visual Studio Code in the browser** image powered by SHA-256-verified official [`coder/code-server`](https://github.com/coder/code-server) releases on **Debian 13 (`trixie-slim`)** — maintained by **Daniel G. Cosenza from FNX Labs**.
+> **What it is for (DevOps, Git & Tooling):** Browser-accessible Visual Studio Code IDE (code-server) so you can develop, debug, and run remote terminal workspaces on any server from a tablet or browser.
+
+A hardened, rootless multi-arch **Visual Studio Code in the browser** image powered by SHA-256-verified official [`coder/code-server`](https://github.com/coder/code-server) releases on **Debian 13 (`trixie-slim`)** - maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/vscode`](https://hub.docker.com/r/dgcosenza/vscode)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/vscode`](https://github.com/dgcosenza/vscode-docker/pkgs/container/vscode) (identical signed multi-arch digest)
@@ -70,8 +72,7 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `<version>-<YYYYMMDD>` | **Immutable** | Date-stamped daily security rebuild. |
 | `sha-<short>` | **Immutable** | Git commit tag from this repository. |
 
-
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ## Supported Architectures
 
 | Architecture | Status | Verification |
@@ -82,7 +83,6 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 ## Quick Start
 
 > **Volume ownership note:** `docker-compose.example.yml` defaults to a named Docker volume so non-root runtime permissions (`1000:1000`) are initialized automatically; if switching to a host bind mount, pre-create the directory owned by `1000:1000` (`mkdir -p ./data && chown 1000:1000 ./data`) before `docker compose up -d`.
-
 
 ```bash
 mkdir -p ./config ./data ./project ./secrets && chown 1000:1000 ./config ./data ./project
@@ -171,7 +171,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/vscode:local .
 
 ## License
 
-- **Packaging, scripts, workflows, and documentation (`packaging: MIT`):** [MIT License](https://github.com/dgcosenza/vscode-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
+- **Packaging, scripts, workflows, and documentation (`packaging: MIT`):** [MIT License](https://github.com/dgcosenza/vscode-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
 - **Upstream `coder/code-server` (`upstream: MIT`):** [MIT License](https://github.com/coder/code-server/blob/main/LICENSE). See [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/vscode-docker/blob/main/THIRD-PARTY-NOTICES.md).
 
 ## Credits
